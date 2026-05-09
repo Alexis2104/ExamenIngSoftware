@@ -1,0 +1,88 @@
+{
+  "empresa": {
+    "nombre": "Oxdea",
+    "slogan": "Transformando datos en decisiones",
+    "industria": "AI & Data Analytics SaaS",
+    "fundacion": 2019,
+    "sede": "Ciudad de México, México",
+    "añoReporte": 2025,
+    "sitioWeb": "www.oxdea.net",
+    "email": "info@oxdea.net"
+  },
+  "kpis": {
+    "ingresosTotal": 4250000,
+    "crecimientoYoY": 34.2,
+    "clientesActivos": 1847,
+    "crecimientoClientes": 28.5,
+    "npsScore": 72,
+    "tamanoEquipo": 89,
+    "paises": 12,
+    "mrr": 354166,
+    "churnRate": 0.87,
+    "ltv": 28450
+  },
+  "ingresosMensuales": [
+    { "mes": "Ene", "real": 268000, "objetivo": 250000 },
+    { "mes": "Feb", "real": 285000, "objetivo": 265000 },
+    { "mes": "Mar", "real": 312000, "objetivo": 295000 },
+    { "mes": "Abr", "real": 298000, "objetivo": 310000 },
+    { "mes": "May", "real": 325000, "objetivo": 320000 },
+    { "mes": "Jun", "real": 345000, "objetivo": 335000 },
+    { "mes": "Jul", "real": 360000, "objetivo": 350000 },
+    { "mes": "Ago", "real": 378000, "objetivo": 365000 },
+    { "mes": "Sep", "real": 395000, "objetivo": 380000 },
+    { "mes": "Oct", "real": 412000, "objetivo": 395000 },
+    { "mes": "Nov", "real": 438000, "objetivo": 415000 },
+    { "mes": "Dic", "real": 434000, "objetivo": 420000 }
+  ],
+  "productos": [
+    { "nombre": "Analytics Pro",  "ingresos": 1850000, "clientes": 742, "crecimiento": 38.4, "color": "#8b5cf6" },
+    { "nombre": "Insights",       "ingresos": 1100000, "clientes": 623, "crecimiento": 31.2, "color": "#06b6d4" },
+    { "nombre": "Enterprise",     "ingresos":  950000, "clientes": 189, "crecimiento": 42.8, "color": "#10b981" },
+    { "nombre": "Starter",        "ingresos":  350000, "clientes": 293, "crecimiento": 18.5, "color": "#f59e0b" }
+  ],
+  "regiones": [
+    { "nombre": "México",       "ingresos": 1487500, "clientes": 645, "porcentaje": 35.0 },
+    { "nombre": "LATAM",        "ingresos": 1062500, "clientes": 462, "porcentaje": 25.0 },
+    { "nombre": "USA / Canadá", "ingresos":  892500, "clientes": 388, "porcentaje": 21.0 },
+    { "nombre": "Europa",       "ingresos":  552500, "clientes": 240, "porcentaje": 13.0 },
+    { "nombre": "Otros",        "ingresos":  255000, "clientes": 112, "porcentaje":  6.0 }
+  ],
+  "equipo": [
+    { "departamento": "Ingeniería",   "empleados": 34 },
+    { "departamento": "Ventas",       "empleados": 18 },
+    { "departamento": "Marketing",    "empleados": 12 },
+    { "departamento": "Soporte",      "empleados": 11 },
+    { "departamento": "Operaciones",  "empleados":  8 },
+    { "departamento": "Dirección",    "empleados":  6 }
+  ],
+  "trimestral": {
+    "trimestres": ["Q1", "Q2", "Q3", "Q4"],
+    "2024": [715000, 742000, 823000, 560000],
+    "2025": [865000, 968000, 1133000, 1284000]
+  },
+  "clientes": {
+    "meses": ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+    "nuevos":    [76, 78, 80, 82, 83, 84, 85, 86, 87, 88, 89, 68],
+    "bajas":     [10, 10, 11, 11, 11, 11, 12, 12, 12, 13, 13, 13],
+    "acumulado": [1066, 1134, 1203, 1274, 1346, 1419, 1492, 1566, 1641, 1716, 1792, 1847]
+  },
+  "segmentos": [
+    { "nombre": "Enterprise", "descripcion": ">500 empleados",  "clientes": 189, "porcentaje": 10.2, "arppu": 5026 },
+    { "nombre": "Mid-Market", "descripcion": "51–500 empleados","clientes": 623, "porcentaje": 33.7, "arppu": 1765 },
+    { "nombre": "SMB",        "descripcion": "11–50 empleados", "clientes": 742, "porcentaje": 40.2, "arppu":  473 },
+    { "nombre": "Startup",    "descripcion": "<10 empleados",   "clientes": 293, "porcentaje": 15.9, "arppu":  120 }
+  ],
+  "satisfaccion": {
+    "nps": 72,
+    "csat": 4.6,
+    "promotores": 68,
+    "pasivos": 22,
+    "detractores": 10
+  },
+  "metricas_radar": {
+    "categorias": ["Ingresos", "Retención", "Adquisición", "NPS", "Cobertura", "Innovación"],
+    "2024": [62, 70, 65, 60, 55, 72],
+    "2025": [85, 82, 78, 80, 75, 88]
+  }
+}

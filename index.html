@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oxdea — Reporte Anual 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:       #06091280;
+      --bg-base:  #060912;
+      --bg-card:  rgba(255,255,255,0.035);
+      --bg-hover: rgba(255,255,255,0.065);
+      --border:   rgba(255,255,255,0.07);
+      --bh:       rgba(255,255,255,0.14);
+      --t1: #f1f5f9;
+      --t2: #94a3b8;
+      --t3: #475569;
+      --purple: #8b5cf6; --purple-l: #a78bfa;
+      --cyan:   #06b6d4; --cyan-l:   #22d3ee;
+      --green:  #10b981; --green-l:  #34d399;
+      --amber:  #f59e0b; --amber-l:  #fbbf24;
+      --rose:   #f43f5e; --rose-l:   #fb7185;
+      --indigo: #6366f1; --indigo-l: #818cf8;
+    }
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      background: var(--bg-base);
+      color: var(--t1);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── FONDO DECORATIVO ── */
+    .bg-orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .bg-orbs span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+    }
+    .bg-orbs span:nth-child(1) { width:700px; height:700px; background:var(--purple); top:-200px; left:-200px; animation:float 18s ease-in-out infinite; }
+    .bg-orbs span:nth-child(2) { width:500px; height:500px; background:var(--cyan);   top:30%;   right:-150px; animation:float 22s ease-in-out infinite reverse; }
+    .bg-orbs span:nth-child(3) { width:400px; height:400px; background:var(--green);  bottom:-100px; left:30%; animation:float 26s ease-in-out infinite; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-40px) scale(1.05); }
+    }
+
+    /* ── GRID DE FONDO ── */
+    body::after {
+      content:'';
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .wrap { max-width:1440px; margin:0 auto; padding:0 36px; position:relative; z-index:1; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+      display: flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;
+    }
+    .logo-area { display:flex; align-items:center; gap:18px; }
+    .logo-badge {
+      width:60px; height:60px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      border-radius:18px;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Space Grotesk',sans-serif;
+      font-weight:800; font-size:22px; color:#fff;
+      box-shadow: 0 0 40px rgba(139,92,246,0.5), 0 0 0 1px rgba(139,92,246,0.3);
+      flex-shrink:0;
+      position:relative;
+    }
+    .logo-badge::after {
+      content:'';
+      position:absolute; inset:-3px; border-radius:21px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      z-index:-1; filter:blur(10px); opacity:0.5;
+    }
+    .logo-meta { display:flex; flex-direction:column; gap:6px; }
+    .logo-name {
+      font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:32px; line-height:1;
+      background: linear-gradient(135deg, #fff 30%, var(--purple-l));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .logo-tag { font-size:13px; color:var(--t2); letter-spacing:.05em; }
+    .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+    .report-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 18px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(6,182,212,0.12));
+      border:1px solid rgba(139,92,246,0.35);
+      border-radius:999px;
+      font-size:13px; font-weight:700; color:var(--purple-l);
+      font-family:'Space Grotesk',sans-serif;
+    }
+    .pulse {
+      width:8px; height:8px; border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 8px var(--green);
+      animation:blink 2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.75)} }
+    .header-meta { display:flex; gap:16px; flex-wrap:wrap; justify-content:flex-end; }
+    .meta-chip {
+      padding:4px 12px;
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:8px; font-size:11px; color:var(--t3); letter-spacing:.04em;
+    }
+
+    /* ── SECCIÓN TÍTULO ── */
+    .sec-label {
+      font-size:10px; font-weight:700; text-transform:uppercase;
+      letter-spacing:.18em; color:var(--t3); margin-bottom:20px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .sec-label::after {
+      content:''; flex:1; height:1px; background:var(--border);
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display:grid;
+      grid-template-columns: repeat(6,1fr);
+      gap:16px;
+      margin-bottom:40px;
+    }
+    @media(max-width:1200px){ .kpi-grid{grid-template-columns:repeat(3,1fr)} }
+    @media(max-width:700px) { .kpi-grid{grid-template-columns:repeat(2,1fr)} }
+
+    .kpi-card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:22px; padding:22px 20px;
+      position:relative; overflow:hidden;
+      transition:all .3s cubic-bezier(.4,0,.2,1);
+      opacity:0; transform:translateY(20px);
+    }
+    .kpi-card.visible { opacity:1; transform:translateY(0); }
+    .kpi-card:hover {
+      background:var(--bg-hover); border-color:var(--bh);
+      transform:translateY(-5px);
+      box-shadow:0 24px 48px rgba(0,0,0,.35);
+    }
+    .kpi-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:22px 22px 0 0;
+    }
+    .kpi-card.c-purple::before { background:linear-gradient(90deg,var(--purple),var(--cyan)); }
+    .kpi-card.c-cyan::before   { background:linear-gradient(90deg,var(--cyan),var(--green)); }
+    .kpi-card.c-green::before  { background:linear-gradient(90deg,var(--green),var(--amber)); }
+    .kpi-card.c-amber::before  { background:linear-gradient(90deg,var(--amber),var(--rose)); }
+    .kpi-card.c-rose::before   { background:linear-gradient(90deg,var(--rose),var(--purple)); }
+    .kpi-card.c-indigo::before { background:linear-gradient(90deg,var(--indigo),var(--purple)); }
+    .kpi-glow {
+      position:absolute; top:-30px; right:-30px;
+      width:100px; height:100px; border-radius:50%;
+      opacity:.12; filter:blur(30px);
+    }
+    .c-purple .kpi-glow { background:var(--purple); }
+    .c-cyan   .kpi-glow { background:var(--cyan); }
+    .c-green  .kpi-glow { background:var(--green); }
+    .c-amber  .kpi-glow { background:var(--amber); }
+    .c-rose   .kpi-glow { background:var(--rose); }
+    .c-indigo .kpi-glow { background:var(--indigo); }
+    .kpi-icon {
+      width:38px; height:38px; border-radius:11px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; margin-bottom:16px;
+    }
+    .c-purple .kpi-icon { background:rgba(139,92,246,.15); color:var(--purple-l); }
+    .c-cyan   .kpi-icon { background:rgba(6,182,212,.15);  color:var(--cyan-l); }
+    .c-green  .kpi-icon { background:rgba(16,185,129,.15); color:var(--green-l); }
+    .c-amber  .kpi-icon { background:rgba(245,158,11,.15); color:var(--amber-l); }
+    .c-rose   .kpi-icon { background:rgba(244,63,94,.15);  color:var(--rose-l); }
+    .c-indigo .kpi-icon { background:rgba(99,102,241,.15); color:var(--indigo-l); }
+    .kpi-lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; color:var(--t3); margin-bottom:6px; }
+    .kpi-val {
+      font-family:'Space Grotesk',sans-serif; font-weight:800;
+      font-size:28px; line-height:1; letter-spacing:-.02em; color:#fff; margin-bottom:12px;
+    }
+    .kpi-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:11px; font-weight:700; padding:3px 8px; border-radius:6px;
+    }
+    .kpi-badge.up   { background:rgba(16,185,129,.15); color:var(--green-l); }
+    .kpi-badge.down { background:rgba(244,63,94,.15);  color:var(--rose-l); }
+    .kpi-sub { font-size:10px; color:var(--t3); margin-top:6px; }
+
+    /* ── CHART GRID ── */
+    .charts-stack { display:flex; flex-direction:column; gap:24px; }
+    .crow { display:grid; gap:24px; }
+    .crow.c1  { grid-template-columns:1fr; }
+    .crow.c2  { grid-template-columns:1fr 1fr; }
+    .crow.c3  { grid-template-columns:1fr 1fr 1fr; }
+    .crow.c23 { grid-template-columns:2fr 1.1fr; }
+    .crow.c32 { grid-template-columns:1.1fr 2fr; }
+    @media(max-width:1024px){
+      .crow.c2,.crow.c3,.crow.c23,.crow.c32 { grid-template-columns:1fr; }
+    }
+
+    .card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:26px; padding:28px;
+      position:relative; overflow:hidden;
+      transition:border-color .3s, box-shadow .3s;
+      opacity:0; transform:translateY(20px);
+    }
+    .card.visible { opacity:1; transform:translateY(0); transition:opacity .55s ease, transform .55s ease, border-color .3s, box-shadow .3s; }
+    .card:hover {
+      border-color:var(--bh);
+      box-shadow:0 0 0 1px rgba(139,92,246,.1), 0 24px 48px rgba(0,0,0,.25);
+    }
+    .card-glow {
+      position:absolute; top:-60px; right:-60px;
+      width:220px; height:220px; border-radius:50%;
+      background:radial-gradient(circle, rgba(139,92,246,.06), transparent 70%);
+      pointer-events:none;
+    }
+    .card-head {
+      display:flex; align-items:flex-start; justify-content:space-between;
+      margin-bottom:22px; gap:12px; flex-wrap:wrap;
+    }
+    .card-title {
+      font-family:'Space Grotesk',sans-serif; font-weight:700;
+      font-size:16px; color:var(--t1); margin-bottom:3px;
+    }
+    .card-sub { font-size:12px; color:var(--t3); }
+    .tag {
+      display:inline-flex; align-items:center; gap:5px;
+      padding:5px 12px; border-radius:8px; font-size:12px; font-weight:600; white-space:nowrap;
+    }
+    .tag.g { background:rgba(16,185,129,.12); color:var(--green-l); border:1px solid rgba(16,185,129,.2); }
+    .tag.p { background:rgba(139,92,246,.12); color:var(--purple-l); border:1px solid rgba(139,92,246,.2); }
+    .tag.a { background:rgba(245,158,11,.12);  color:var(--amber-l);  border:1px solid rgba(245,158,11,.2); }
+    .cw canvas { max-height:300px; }
+    .cw.tall canvas { max-height:370px; }
+
+    /* ── PRODUCT LIST ── */
+    .prod-list { display:flex; flex-direction:column; gap:14px; margin-top:4px; }
+    .prod-item { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; }
+    .prod-info { display:flex; flex-direction:column; gap:5px; }
+    .prod-top { display:flex; justify-content:space-between; align-items:center; }
+    .prod-name { font-size:13px; font-weight:600; color:var(--t1); }
+    .prod-pct  { font-size:12px; color:var(--t2); }
+    .prod-track { height:5px; background:rgba(255,255,255,.07); border-radius:5px; overflow:hidden; }
+    .prod-fill  { height:100%; border-radius:5px; transition:width 1.4s cubic-bezier(.4,0,.2,1); width:0; }
+    .prod-rev   { font-size:13px; font-weight:700; color:var(--t2); white-space:nowrap; font-family:'Space Grotesk',sans-serif; }
+    .prod-growth { font-size:10px; color:var(--green-l); font-weight:600; margin-top:1px; text-align:right; }
+
+    /* ── NPS ── */
+    .nps-big {
+      font-family:'Space Grotesk',sans-serif; font-weight:900;
+      font-size:72px; line-height:1; letter-spacing:-.04em;
+      background:linear-gradient(135deg,var(--cyan),var(--purple));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .nps-label { font-size:13px; color:var(--t3); margin-top:4px; }
+    .nps-bar { display:flex; height:10px; border-radius:10px; overflow:hidden; margin:20px 0 10px; }
+    .nps-legends { display:flex; gap:20px; flex-wrap:wrap; }
+    .nps-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .nps-legend { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--t2); }
+    .nps-legend strong { color:var(--t1); }
+
+    /* ── SEGMENTOS ── */
+    .seg-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; }
+    .seg-card {
+      background:rgba(255,255,255,.025); border:1px solid var(--border);
+      border-radius:16px; padding:18px;
+    }
+    .seg-name { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; margin-bottom:3px; }
+    .seg-desc { font-size:10px; color:var(--t3); margin-bottom:12px; }
+    .seg-num  { font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:24px; color:#fff; margin-bottom:4px; }
+    .seg-arppu { font-size:11px; color:var(--t3); }
+    .seg-arppu span { color:var(--t2); font-weight:600; }
+    .seg-bar-track { height:4px; background:rgba(255,255,255,.07); border-radius:4px; margin-top:10px; overflow:hidden; }
+    .seg-bar-fill  { height:100%; border-radius:4px; transition:width 1.4s cubic-bezier(.4,0,.2,1); width:0; }
+
+    /* ── TEAM TABLE ── */
+    .team-rows { display:flex; flex-direction:column; gap:10px; margin-top:4px; }
+    .team-row { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; }
+    .team-left { display:flex; flex-direction:column; gap:4px; }
+    .team-name  { font-size:12px; font-weight:600; color:var(--t1); }
+    .team-track { height:4px; background:rgba(255,255,255,.07); border-radius:4px; overflow:hidden; }
+    .team-fill  { height:100%; border-radius:4px; transition:width 1.4s cubic-bezier(.4,0,.2,1); width:0; }
+    .team-count { font-size:14px; font-weight:700; font-family:'Space Grotesk',sans-serif; color:var(--t2); }
+
+    /* ── STAT ROW ── */
+    .stat-row { display:flex; gap:24px; flex-wrap:wrap; margin-top:20px; border-top:1px solid var(--border); padding-top:18px; }
+    .stat { display:flex; flex-direction:column; gap:3px; }
+    .stat-v { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; color:#fff; }
+    .stat-l { font-size:10px; color:var(--t3); text-transform:uppercase; letter-spacing:.07em; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top:72px; padding:32px 0; border-top:1px solid var(--border);
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    }
+    .footer-l { font-size:12px; color:var(--t3); }
+    .footer-r { display:flex; gap:8px; flex-wrap:wrap; }
+    .footer-chip {
+      padding:4px 12px;
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:6px; font-size:11px; color:var(--t3);
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1); border-radius:3px; }
+    ::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.18); }
+  </style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-badge">OX</div>
+      <div class="logo-meta">
+        <div class="logo-name">Oxdea</div>
+        <div class="logo-tag">Transformando datos en decisiones</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="report-pill">
+        <span class="pulse"></span>
+        Reporte Anual 2025
+      </div>
+      <div class="header-meta">
+        <span class="meta-chip">AI &amp; Data Analytics SaaS</span>
+        <span class="meta-chip">CDMX, México · Fundada 2019</span>
+        <span class="meta-chip">Generado: mayo 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════ KPIs ══════════ -->
+  <div class="sec-label">Indicadores Clave de Rendimiento</div>
+  <div class="kpi-grid">
+    <div class="kpi-card c-purple">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-lbl">Ingresos Totales</div>
+      <div class="kpi-val" data-count="4250000" data-prefix="$" data-compact="true">$0</div>
+      <div class="kpi-badge up">↑ +34.2% vs 2024</div>
+    </div>
+    <div class="kpi-card c-cyan">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">🔄</div>
+      <div class="kpi-lbl">MRR Actual</div>
+      <div class="kpi-val" data-count="354166" data-prefix="$" data-compact="true">$0</div>
+      <div class="kpi-badge up">↑ +2.8% MoM</div>
+    </div>
+    <div class="kpi-card c-green">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-lbl">Clientes Activos</div>
+      <div class="kpi-val" data-count="1847">0</div>
+      <div class="kpi-badge up">↑ +28.5% YoY</div>
+    </div>
+    <div class="kpi-card c-amber">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">⭐</div>
+      <div class="kpi-lbl">NPS Score</div>
+      <div class="kpi-val" data-count="72">0</div>
+      <div class="kpi-badge up">↑ +12 pts vs 2024</div>
+    </div>
+    <div class="kpi-card c-rose">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">🏢</div>
+      <div class="kpi-lbl">Tamaño del Equipo</div>
+      <div class="kpi-val" data-count="89">0</div>
+      <div class="kpi-badge up">↑ +24 contrataciones</div>
+    </div>
+    <div class="kpi-card c-indigo">
+      <div class="kpi-glow"></div>
+      <div class="kpi-icon">🌎</div>
+      <div class="kpi-lbl">Presencia Global</div>
+      <div class="kpi-val" data-count="12">0</div>
+      <div class="kpi-badge up">↑ +3 países nuevos</div>
+      <div class="kpi-sub">países activos</div>
+    </div>
+  </div>
+
+  <!-- ══════════ CHARTS ══════════ -->
+  <div class="charts-stack">
+
+    <!-- ROW 1: Revenue Timeline -->
+    <div class="crow c1">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Ingresos Mensuales 2025</div>
+            <div class="card-sub">Ingresos reales vs objetivo mensual (USD)</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="tag g">↑ +34.2% YoY</span>
+            <span class="tag p">Total: $4.25M</span>
+          </div>
+        </div>
+        <div class="cw tall"><canvas id="revenueChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Productos + Distribución -->
+    <div class="crow c23">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Ingresos por Producto</div>
+            <div class="card-sub">Desglose anual por línea de negocio</div>
+          </div>
+          <span class="tag g">4 productos</span>
+        </div>
+        <div class="cw"><canvas id="productChart"></canvas></div>
+        <div class="prod-list" id="prodList"></div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Distribución de Ingresos</div>
+            <div class="card-sub">Participación por producto</div>
+          </div>
+        </div>
+        <div class="cw" style="position:relative">
+          <canvas id="donutChart"></canvas>
+          <div id="donutCenter" style="
+            position:absolute; top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            text-align:center; pointer-events:none;
+          ">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:22px;color:#fff;">$4.25M</div>
+            <div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;">Ingresos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: Clientes + Regional -->
+    <div class="crow c2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Crecimiento de Clientes</div>
+            <div class="card-sub">Acumulado mensual 2025</div>
+          </div>
+          <span class="tag g">+847 clientes netos</span>
+        </div>
+        <div class="cw tall"><canvas id="customerChart"></canvas></div>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-v">986</div><div class="stat-l">Nuevos adquiridos</div></div>
+          <div class="stat"><div class="stat-v">139</div><div class="stat-l">Bajas totales</div></div>
+          <div class="stat"><div class="stat-v" style="color:var(--green-l)">0.87%</div><div class="stat-l">Churn rate</div></div>
+          <div class="stat"><div class="stat-v" style="color:var(--amber-l)">$28.4K</div><div class="stat-l">LTV promedio</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Rendimiento Regional</div>
+            <div class="card-sub">Distribución de ingresos por zona geográfica</div>
+          </div>
+          <span class="tag p">12 países</span>
+        </div>
+        <div class="cw tall"><canvas id="regionalChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ROW 4: Trimestral + Radar -->
+    <div class="crow c2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Comparativo Trimestral</div>
+            <div class="card-sub">2024 vs 2025 por trimestre (USD)</div>
+          </div>
+          <span class="tag g">+49.6% total YoY</span>
+        </div>
+        <div class="cw tall"><canvas id="quarterlyChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Métricas de Negocio</div>
+            <div class="card-sub">Evaluación multidimensional 2024 vs 2025</div>
+          </div>
+          <span class="tag p">6 dimensiones</span>
+        </div>
+        <div class="cw tall"><canvas id="radarChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ROW 5: Adquisición + Equipo -->
+    <div class="crow c2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Adquisición vs Bajas Mensuales</div>
+            <div class="card-sub">Nuevos clientes y cancelaciones por mes</div>
+          </div>
+          <span class="tag a">Churn promedio: 11.6/mes</span>
+        </div>
+        <div class="cw tall"><canvas id="acqChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Composición del Equipo</div>
+            <div class="card-sub">89 personas · 6 departamentos</div>
+          </div>
+          <span class="tag p">+37% headcount</span>
+        </div>
+        <div class="cw"><canvas id="teamChart"></canvas></div>
+        <div class="team-rows" id="teamRows"></div>
+      </div>
+    </div>
+
+    <!-- ROW 6: Segmentos + NPS -->
+    <div class="crow c2">
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Segmentación de Clientes</div>
+            <div class="card-sub">Por tamaño de empresa y ARPPU</div>
+          </div>
+        </div>
+        <div class="seg-grid" id="segGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-glow"></div>
+        <div class="card-head">
+          <div>
+            <div class="card-title">Satisfacción del Cliente</div>
+            <div class="card-sub">Net Promoter Score y CSAT 2025</div>
+          </div>
+          <span class="tag g">Clase mundial &gt;70</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:24px;margin-top:8px;">
+          <div>
+            <div class="nps-big" id="npsCounter">0</div>
+            <div class="nps-label">NPS Score</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-size:11px;color:var(--t3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.07em;">Distribución</div>
+            <div class="nps-bar">
+              <div style="width:68%;background:var(--green);"></div>
+              <div style="width:22%;background:var(--amber);"></div>
+              <div style="width:10%;background:var(--rose);"></div>
+            </div>
+            <div class="nps-legends">
+              <div class="nps-legend"><span class="nps-dot" style="background:var(--green)"></span><span>Promotores <strong>68%</strong></span></div>
+              <div class="nps-legend"><span class="nps-dot" style="background:var(--amber)"></span><span>Pasivos <strong>22%</strong></span></div>
+              <div class="nps-legend"><span class="nps-dot" style="background:var(--rose)"></span><span>Detractores <strong>10%</strong></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-row" style="margin-top:28px">
+          <div class="stat"><div class="stat-v" style="color:var(--cyan-l)">4.6/5</div><div class="stat-l">CSAT Score</div></div>
+          <div class="stat"><div class="stat-v">96.3%</div><div class="stat-l">Tasa retención</div></div>
+          <div class="stat"><div class="stat-v" style="color:var(--amber-l)">&lt;4 hrs</div><div class="stat-l">Tiempo resp. soporte</div></div>
+        </div>
+        <div style="margin-top:24px">
+          <div style="font-size:11px;color:var(--t3);margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em;">CSAT por producto</div>
+          <div class="cw"><canvas id="csatChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /charts-stack -->
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-l">© 2026 Oxdea · AI &amp; Data Analytics SaaS · Todos los derechos reservados</div>
+    <div class="footer-r">
+      <span class="footer-chip">Datos: data.json</span>
+      <span class="footer-chip">Chart.js 4.4</span>
+      <span class="footer-chip">Reporte generado con Claude Code</span>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ════════════════════════════════════════
+   DATOS (espejo de data.json)
+════════════════════════════════════════ */
+const D = {
+  ingresosMensuales: [
+    {mes:"Ene",real:268000,objetivo:250000},{mes:"Feb",real:285000,objetivo:265000},
+    {mes:"Mar",real:312000,objetivo:295000},{mes:"Abr",real:298000,objetivo:310000},
+    {mes:"May",real:325000,objetivo:320000},{mes:"Jun",real:345000,objetivo:335000},
+    {mes:"Jul",real:360000,objetivo:350000},{mes:"Ago",real:378000,objetivo:365000},
+    {mes:"Sep",real:395000,objetivo:380000},{mes:"Oct",real:412000,objetivo:395000},
+    {mes:"Nov",real:438000,objetivo:415000},{mes:"Dic",real:434000,objetivo:420000}
+  ],
+  productos:[
+    {nombre:"Analytics Pro", ingresos:1850000,clientes:742,crecimiento:38.4,color:"#8b5cf6"},
+    {nombre:"Insights",      ingresos:1100000,clientes:623,crecimiento:31.2,color:"#06b6d4"},
+    {nombre:"Enterprise",    ingresos: 950000,clientes:189,crecimiento:42.8,color:"#10b981"},
+    {nombre:"Starter",       ingresos: 350000,clientes:293,crecimiento:18.5,color:"#f59e0b"}
+  ],
+  regiones:[
+    {nombre:"México",       ingresos:1487500,porcentaje:35.0},
+    {nombre:"LATAM",        ingresos:1062500,porcentaje:25.0},
+    {nombre:"USA / Canadá", ingresos: 892500,porcentaje:21.0},
+    {nombre:"Europa",       ingresos: 552500,porcentaje:13.0},
+    {nombre:"Otros",        ingresos: 255000,porcentaje: 6.0}
+  ],
+  equipo:[
+    {departamento:"Ingeniería",  empleados:34},
+    {departamento:"Ventas",      empleados:18},
+    {departamento:"Marketing",   empleados:12},
+    {departamento:"Soporte",     empleados:11},
+    {departamento:"Operaciones", empleados: 8},
+    {departamento:"Dirección",   empleados: 6}
+  ],
+  trimestral:{
+    trimestres:["Q1","Q2","Q3","Q4"],
+    "2024":[715000,742000,823000,560000],
+    "2025":[865000,968000,1133000,1284000]
+  },
+  clientes:{
+    meses:["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],
+    nuevos:   [76,78,80,82,83,84,85,86,87,88,89,68],
+    bajas:    [10,10,11,11,11,11,12,12,12,13,13,13],
+    acumulado:[1066,1134,1203,1274,1346,1419,1492,1566,1641,1716,1792,1847]
+  },
+  segmentos:[
+    {nombre:"Enterprise",color:"#8b5cf6",descripcion:">500 empleados", clientes:189,porcentaje:10.2,arppu:5026},
+    {nombre:"Mid-Market",color:"#06b6d4",descripcion:"51–500 empleados",clientes:623,porcentaje:33.7,arppu:1765},
+    {nombre:"SMB",       color:"#10b981",descripcion:"11–50 empleados", clientes:742,porcentaje:40.2,arppu: 473},
+    {nombre:"Startup",   color:"#f59e0b",descripcion:"<10 empleados",   clientes:293,porcentaje:15.9,arppu: 120}
+  ],
+  radar:{
+    categorias:["Ingresos","Retención","Adquisición","NPS","Cobertura","Innovación"],
+    "2024":[62,70,65,60,55,72],
+    "2025":[85,82,78,80,75,88]
+  },
+  csat:{
+    productos:["Analytics Pro","Insights","Enterprise","Starter"],
+    scores:[4.7,4.5,4.8,4.4]
+  }
+};
+
+/* ════════════════════════════════════════
+   UTILIDADES
+════════════════════════════════════════ */
+const fmt = (n) => new Intl.NumberFormat('es-MX',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const fmtK = (n) => n >= 1e6 ? `$${(n/1e6).toFixed(2)}M` : n >= 1e3 ? `$${(n/1e3).toFixed(0)}K` : `$${n}`;
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+
+function animateCount(el, target, prefix='', compact=false, duration=1800) {
+  const start = performance.now();
+  const update = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const val = Math.round(ease(p) * target);
+    el.textContent = compact ? fmtK(val) : prefix + val.toLocaleString('es-MX');
+    if (p < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+/* ════════════════════════════════════════
+   CHART.JS DEFAULTS
+════════════════════════════════════════ */
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size   = 12;
+Chart.defaults.color       = '#64748b';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+
+const tooltip = {
+  backgroundColor: 'rgba(10,14,28,0.95)',
+  titleColor:'#f1f5f9', bodyColor:'#94a3b8',
+  borderColor:'rgba(255,255,255,0.1)', borderWidth:1,
+  padding:12, cornerRadius:12,
+  titleFont:{size:13,weight:'700'},
+  bodyFont:{size:12},
+  callbacks:{}
+};
+
+function mkGrad(ctx, c1, c2, alpha=0.35) {
+  const g = ctx.createLinearGradient(0,0,0,ctx.canvas.height);
+  g.addColorStop(0, c1.replace(')',`,${alpha})`).replace('rgb','rgba'));
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  return g;
+}
+
+/* ════════════════════════════════════════
+   BUILD DOM HELPERS
+════════════════════════════════════════ */
+function buildProdList() {
+  const total = D.productos.reduce((s,p)=>s+p.ingresos,0);
+  const el = document.getElementById('prodList');
+  D.productos.forEach(p=>{
+    const pct = (p.ingresos/total*100).toFixed(1);
+    el.innerHTML += `
+    <div class="prod-item">
+      <div class="prod-info">
+        <div class="prod-top">
+          <span class="prod-name">${p.nombre}</span>
+          <span class="prod-pct">${pct}% · ${p.clientes.toLocaleString('es-MX')} clientes</span>
+        </div>
+        <div class="prod-track">
+          <div class="prod-fill" style="background:${p.color}" data-w="${pct}"></div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="prod-rev">${fmtK(p.ingresos)}</div>
+        <div class="prod-growth">↑ +${p.crecimiento}%</div>
+      </div>
+    </div>`;
+  });
+}
+
+function buildTeamRows() {
+  const max = Math.max(...D.equipo.map(e=>e.empleados));
+  const colors = ['#8b5cf6','#06b6d4','#10b981','#f59e0b','#f43f5e','#6366f1'];
+  const el = document.getElementById('teamRows');
+  D.equipo.forEach((t,i)=>{
+    const pct = (t.empleados/max*100).toFixed(0);
+    el.innerHTML += `
+    <div class="team-row">
+      <div class="team-left">
+        <div class="team-name">${t.departamento}</div>
+        <div class="team-track">
+          <div class="team-fill" style="background:${colors[i]}" data-w="${pct}"></div>
+        </div>
+      </div>
+      <div class="team-count">${t.empleados}</div>
+    </div>`;
+  });
+}
+
+function buildSegGrid() {
+  const el = document.getElementById('segGrid');
+  D.segmentos.forEach(s=>{
+    el.innerHTML += `
+    <div class="seg-card">
+      <div class="seg-name" style="color:${s.color}">${s.nombre}</div>
+      <div class="seg-desc">${s.descripcion}</div>
+      <div class="seg-num">${s.clientes.toLocaleString('es-MX')}</div>
+      <div class="seg-arppu">ARPPU: <span>${fmt(s.arppu)}/mes</span></div>
+      <div class="seg-bar-track">
+        <div class="seg-bar-fill" style="background:${s.color}" data-w="${s.porcentaje}"></div>
+      </div>
+    </div>`;
+  });
+}
+
+/* ════════════════════════════════════════
+   GRÁFICAS
+════════════════════════════════════════ */
+function initRevenue() {
+  const ctx = document.getElementById('revenueChart').getContext('2d');
+  const labels = D.ingresosMensuales.map(d=>d.mes);
+  const real    = D.ingresosMensuales.map(d=>d.real);
+  const target  = D.ingresosMensuales.map(d=>d.objetivo);
+
+  const gradReal = ctx.createLinearGradient(0,0,0,380);
+  gradReal.addColorStop(0,'rgba(139,92,246,0.45)');
+  gradReal.addColorStop(1,'rgba(6,182,212,0.02)');
+
+  new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {
+          label:'Real',
+          data:real,
+          borderColor:'#8b5cf6',
+          backgroundColor:gradReal,
+          borderWidth:3,
+          fill:true,
+          tension:.4,
+          pointRadius:5,
+          pointHoverRadius:8,
+          pointBackgroundColor:'#8b5cf6',
+          pointBorderColor:'#0d1425',
+          pointBorderWidth:2,
+        },
+        {
+          label:'Objetivo',
+          data:target,
+          borderColor:'rgba(255,255,255,0.2)',
+          backgroundColor:'transparent',
+          borderWidth:2,
+          borderDash:[6,4],
+          fill:false,
+          tension:.4,
+          pointRadius:3,
+          pointHoverRadius:6,
+          pointBackgroundColor:'rgba(255,255,255,0.4)',
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{
+          labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:10,boxHeight:8,padding:20}
+        },
+        tooltip:{
+          ...tooltip,
+          callbacks:{
+            label:c=>`  ${c.dataset.label}: ${fmt(c.raw)}`
+          }
+        }
+      },
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'}},
+        y:{
+          grid:{color:'rgba(255,255,255,0.04)'},
+          ticks:{color:'#64748b',callback:v=>fmtK(v)},
+          border:{display:false}
+        }
+      }
+    }
+  });
+}
+
+function initProduct() {
+  const ctx = document.getElementById('productChart').getContext('2d');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:D.productos.map(p=>p.nombre),
+      datasets:[{
+        label:'Ingresos',
+        data:D.productos.map(p=>p.ingresos),
+        backgroundColor:D.productos.map(p=>p.color+'cc'),
+        borderColor:D.productos.map(p=>p.color),
+        borderWidth:1,
+        borderRadius:8,
+        borderSkipped:false,
+      }]
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{...tooltip,callbacks:{label:c=>`  Ingresos: ${fmt(c.raw)}`}}
+      },
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',callback:v=>fmtK(v)},border:{display:false}},
+        y:{grid:{display:false},ticks:{color:'#94a3b8',font:{weight:'600'}}}
+      }
+    }
+  });
+}
+
+function initDonut() {
+  const ctx = document.getElementById('donutChart').getContext('2d');
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:D.productos.map(p=>p.nombre),
+      datasets:[{
+        data:D.productos.map(p=>p.ingresos),
+        backgroundColor:D.productos.map(p=>p.color+'cc'),
+        borderColor:D.productos.map(p=>p.color),
+        borderWidth:2,
+        hoverOffset:12,
+      }]
+    },
+    options:{
+      cutout:'72%',
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:10,padding:16,boxHeight:8}},
+        tooltip:{...tooltip,callbacks:{
+          label:c=>{
+            const pct = (c.raw/4250000*100).toFixed(1);
+            return `  ${c.label}: ${fmtK(c.raw)} (${pct}%)`;
+          }
+        }}
+      }
+    }
+  });
+}
+
+function initCustomer() {
+  const ctx = document.getElementById('customerChart').getContext('2d');
+  const grad = ctx.createLinearGradient(0,0,0,370);
+  grad.addColorStop(0,'rgba(16,185,129,0.4)');
+  grad.addColorStop(1,'rgba(16,185,129,0.02)');
+
+  new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:D.clientes.meses,
+      datasets:[{
+        label:'Clientes Acumulados',
+        data:D.clientes.acumulado,
+        borderColor:'#10b981',
+        backgroundColor:grad,
+        borderWidth:3,
+        fill:true,
+        tension:.4,
+        pointRadius:4,
+        pointHoverRadius:7,
+        pointBackgroundColor:'#10b981',
+        pointBorderColor:'#0d1425',
+        pointBorderWidth:2,
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{display:false},
+        tooltip:{...tooltip,callbacks:{label:c=>`  Clientes: ${c.raw.toLocaleString('es-MX')}`}}
+      },
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b'},border:{display:false}}
+      }
+    }
+  });
+}
+
+function initRegional() {
+  const ctx = document.getElementById('regionalChart').getContext('2d');
+  const colors = ['#8b5cf6','#06b6d4','#10b981','#f59e0b','#6366f1'];
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:D.regiones.map(r=>r.nombre),
+      datasets:[{
+        label:'Ingresos',
+        data:D.regiones.map(r=>r.ingresos),
+        backgroundColor:colors.map(c=>c+'bb'),
+        borderColor:colors,
+        borderWidth:1,
+        borderRadius:8,
+        borderSkipped:false,
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{...tooltip,callbacks:{
+          label:c=>`  Ingresos: ${fmt(c.raw)}`,
+          afterLabel:c=>`  Participación: ${D.regiones[c.dataIndex].porcentaje}%`
+        }}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#94a3b8',font:{weight:'600'}}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',callback:v=>fmtK(v)},border:{display:false}}
+      }
+    }
+  });
+}
+
+function initQuarterly() {
+  const ctx = document.getElementById('quarterlyChart').getContext('2d');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:D.trimestral.trimestres,
+      datasets:[
+        {
+          label:'2024',
+          data:D.trimestral['2024'],
+          backgroundColor:'rgba(100,116,139,0.35)',
+          borderColor:'rgba(100,116,139,0.7)',
+          borderWidth:1,
+          borderRadius:8,
+          borderSkipped:false,
+        },
+        {
+          label:'2025',
+          data:D.trimestral['2025'],
+          backgroundColor:'rgba(139,92,246,0.55)',
+          borderColor:'rgba(139,92,246,0.9)',
+          borderWidth:1,
+          borderRadius:8,
+          borderSkipped:false,
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:10,boxHeight:8,padding:20}},
+        tooltip:{...tooltip,callbacks:{label:c=>`  ${c.dataset.label}: ${fmtK(c.raw)}`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#94a3b8'}},
+        y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',callback:v=>fmtK(v)},border:{display:false}}
+      }
+    }
+  });
+}
+
+function initRadar() {
+  const ctx = document.getElementById('radarChart').getContext('2d');
+  new Chart(ctx,{
+    type:'radar',
+    data:{
+      labels:D.radar.categorias,
+      datasets:[
+        {
+          label:'2024',
+          data:D.radar['2024'],
+          borderColor:'rgba(100,116,139,0.6)',
+          backgroundColor:'rgba(100,116,139,0.1)',
+          borderWidth:2,
+          pointRadius:3,
+          pointBackgroundColor:'rgba(100,116,139,0.8)',
+        },
+        {
+          label:'2025',
+          data:D.radar['2025'],
+          borderColor:'#8b5cf6',
+          backgroundColor:'rgba(139,92,246,0.2)',
+          borderWidth:2.5,
+          pointRadius:4,
+          pointBackgroundColor:'#8b5cf6',
+          pointBorderColor:'#0d1425',
+          pointBorderWidth:2,
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:10,boxHeight:8,padding:20}},
+        tooltip:{...tooltip}
+      },
+      scales:{
+        r:{
+          grid:{color:'rgba(255,255,255,0.07)'},
+          angleLines:{color:'rgba(255,255,255,0.07)'},
+          pointLabels:{color:'#94a3b8',font:{size:12,weight:'600'}},
+          ticks:{display:false},
+          suggestedMin:0, suggestedMax:100
+        }
+      }
+    }
+  });
+}
+
+function initAcq() {
+  const ctx = document.getElementById('acqChart').getContext('2d');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:D.clientes.meses,
+      datasets:[
+        {
+          label:'Nuevos Clientes',
+          data:D.clientes.nuevos,
+          backgroundColor:'rgba(16,185,129,0.55)',
+          borderColor:'rgba(16,185,129,0.9)',
+          borderWidth:1,
+          borderRadius:6,
+          borderSkipped:false,
+        },
+        {
+          label:'Bajas',
+          data:D.clientes.bajas.map(v=>-v),
+          backgroundColor:'rgba(244,63,94,0.45)',
+          borderColor:'rgba(244,63,94,0.8)',
+          borderWidth:1,
+          borderRadius:6,
+          borderSkipped:false,
+        }
+      ]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:10,boxHeight:8,padding:20}},
+        tooltip:{...tooltip,callbacks:{
+          label:c=>`  ${c.dataset.label}: ${Math.abs(c.raw)}`
+        }}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#94a3b8'}},
+        y:{
+          grid:{color:'rgba(255,255,255,0.04)'},
+          ticks:{color:'#64748b',callback:v=>Math.abs(v)},
+          border:{display:false}
+        }
+      }
+    }
+  });
+}
+
+function initTeam() {
+  const ctx = document.getElementById('teamChart').getContext('2d');
+  const colors = ['#8b5cf6','#06b6d4','#10b981','#f59e0b','#f43f5e','#6366f1'];
+  new Chart(ctx,{
+    type:'polarArea',
+    data:{
+      labels:D.equipo.map(e=>e.departamento),
+      datasets:[{
+        data:D.equipo.map(e=>e.empleados),
+        backgroundColor:colors.map(c=>c+'88'),
+        borderColor:colors,
+        borderWidth:2,
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{...tooltip,callbacks:{label:c=>`  ${c.label}: ${c.raw} personas`}}
+      },
+      scales:{
+        r:{
+          grid:{color:'rgba(255,255,255,0.06)'},
+          ticks:{display:false}
+        }
+      }
+    }
+  });
+}
+
+function initCsat() {
+  const ctx = document.getElementById('csatChart').getContext('2d');
+  const colors = ['#8b5cf6','#06b6d4','#10b981','#f59e0b'];
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:D.csat.productos,
+      datasets:[{
+        label:'CSAT',
+        data:D.csat.scores,
+        backgroundColor:colors.map(c=>c+'99'),
+        borderColor:colors,
+        borderWidth:1,
+        borderRadius:8,
+        borderSkipped:false,
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:true,
+      plugins:{
+        legend:{display:false},
+        tooltip:{...tooltip,callbacks:{label:c=>`  CSAT: ${c.raw}/5.0`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{color:'#64748b',font:{size:11}}},
+        y:{
+          grid:{color:'rgba(255,255,255,0.04)'},
+          ticks:{color:'#64748b'},
+          border:{display:false},
+          min:3.5, max:5.0
+        }
+      }
+    }
+  });
+}
+
+/* ════════════════════════════════════════
+   INTERSECTION OBSERVER (animaciones al hacer scroll)
+════════════════════════════════════════ */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) {
+      const el = entry.target;
+      el.classList.add('visible');
+      // Barras de progreso
+      el.querySelectorAll('[data-w]').forEach(bar=>{
+        setTimeout(()=>{ bar.style.width = bar.dataset.w + '%'; }, 300);
+      });
+      // KPI counters
+      el.querySelectorAll('[data-count]').forEach(countEl=>{
+        const target   = +countEl.dataset.count;
+        const prefix   = countEl.dataset.prefix || '';
+        const compact  = countEl.dataset.compact === 'true';
+        animateCount(countEl, target, prefix, compact);
+      });
+      // NPS counter especial
+      if(el.id === 'npsCounter') animateCount(el, 72, '', false, 1500);
+      observer.unobserve(el);
+    }
+  });
+},{threshold:0.1});
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // Construir listas DOM
+  buildProdList();
+  buildTeamRows();
+  buildSegGrid();
+
+  // Inicializar gráficas
+  initRevenue();
+  initProduct();
+  initDonut();
+  initCustomer();
+  initRegional();
+  initQuarterly();
+  initRadar();
+  initAcq();
+  initTeam();
+  initCsat();
+
+  // NPS counter
+  const npsEl = document.getElementById('npsCounter');
+  observer.observe(npsEl);
+
+  // Observar todas las tarjetas y KPIs
+  document.querySelectorAll('.kpi-card, .card').forEach((el,i)=>{
+    el.style.transitionDelay = `${i * 0.04}s`;
+    observer.observe(el);
+  });
+
+  // Animar las barras de progreso que ya están visibles
+  setTimeout(()=>{
+    document.querySelectorAll('[data-w]').forEach(bar=>{
+      const rect = bar.getBoundingClientRect();
+      if(rect.top < window.innerHeight) {
+        bar.style.width = bar.dataset.w + '%';
+      }
+    });
+  }, 600);
+});
+</script>
+</body>
+</html>
